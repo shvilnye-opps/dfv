@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schoology AI Bot</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, Roboto, Arial; background:#f6f7fb; margin:0; padding:0; }
+    header { background:#fff; padding:12px; box-shadow:0 1px 3px rgba(0,0,0,0.1); position:sticky; top:0; }
+    .container { max-width:800px; margin:0 auto; padding:12px; }
+    .card { background:#fff; border-radius:10px; margin:12px 0; padding:12px; box-shadow:0 2px 6px rgba(0,0,0,0.05); }
+    .card.overdue { background:#ffe6e6; }
+    .card.draft { background:#fff9e6; }
+    .card.submitted { background:#e8ffea; }
+    .title { font-weight:600; display:flex; justify-content:space-between; }
+    textarea { width:100%; min-height:100px; border-radius:8px; border:1px solid #ccc; padding:8px; margin-top:6px; }
+    .buttons { margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
+    button { padding:8px 12px; border:none; border-radius:6px; }
+    .submit { background:#10b981; color:white; }
+    .undo { background:#ef4444; color:white; }
+    .save { background:#2563eb; color:white; }
+  </style>
+</head>
+<body>
+  <header><div class="container"><h2>📚 Schoology AI Dashboard</h2><div>Last fetched: {{last_fetched}}</div></div></header>
+  <main class="container">
+    <form action="/save" method="post">
+    {% for a in assignments %}
+      <div class="card {% if a.status == 'Overdue Draft' %}overdue{% elif a.status == 'Draft Ready' %}draft{% elif a.status == 'Submitted' %}submitted{% endif %}">
+        <div class="title">{{a.title}} <span>{{a.status}}</span></div>
+        <div>Due: {{a.due_date}}</div>
+        <textarea name="draft_{{a.id}}">{{a.draft}}</textarea>
+        <div class="buttons">
+          {% if a.status in ["Draft Ready","Overdue Draft"] %}
+            <a href="/submit/{{a.id}}"><button type="button" class="submit">Submit</button></a>
+          {% elif a.status == "Submitted" %}
+            <a href="/undo/{{a.id}}"><button type="button" class="undo">Undo</button></a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+    <button type="submit" class="save">💾 Save All</button>
+    </form>
+  </main>
+</body>
+</html>

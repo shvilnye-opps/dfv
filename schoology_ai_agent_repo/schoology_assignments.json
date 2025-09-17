@@ -1,0 +1,7 @@
+{
+  "last_fetched": "2025-09-17T12:00:00",
+  "assignments": [
+    {"id":1,"title":"Math Homework","due_date":"2025-09-18","status":"Draft Ready","draft":"Solve problems 1-10"},
+    {"id":2,"title":"Science Report","due_date":"2025-09-15","status":"Overdue Draft","draft":"Write about ecosystems"}
+  ]
+}
